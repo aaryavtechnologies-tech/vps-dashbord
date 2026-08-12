@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                <h2>VPS Dashboard</h2>
+            </div>
+            <p>Enter your credentials to access the admin area.</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div id="login-error" class="error-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-screen" class="screen hidden">
+        <nav class="sidebar">
+            <div class="logo-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                <span>VPS Dash</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="tab-system">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    System
+                </li>
+                <li data-target="tab-ports">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M12 12v.01"></path><path d="M16 12v.01"></path><path d="M8 12v.01"></path></svg>
+                    Ports
+                </li>
+                <li data-target="tab-services">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    Services
+                </li>
+                <li data-target="tab-logs">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Logs
+                </li>
+            </ul>
+            <div class="nav-footer">
+                <button id="logout-btn" class="btn btn-secondary btn-full">Logout</button>
+            </div>
+        </nav>
+
+        <main class="content">
+            <!-- System Tab -->
+            <div id="tab-system" class="tab-content active">
+                <header>
+                    <h2>System Resources</h2>
+                    <span id="system-uptime" class="badge">Uptime: --</span>
+                </header>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>CPU Information</h3>
+                        <p id="cpu-model" class="subtitle">--</p>
+                        <div class="stat-row">
+                            <span>Cores</span>
+                            <span id="cpu-cores" class="stat-value">--</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Load Avg (1m, 5m, 15m)</span>
+                            <span id="cpu-load" class="stat-value">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Memory Usage</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-info">
+                                <span>RAM Used</span>
+                                <span id="ram-text">-- / --</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="ram-fill" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Disk Usage</h3>
+                <div class="card table-container">
+                    <table id="disk-table">
+                        <thead>
+                            <tr>
+                                <th>Filesystem</th>
+                                <th>Size</th>
+                                <th>Used</th>
+                                <th>Avail</th>
+                                <th>Use%</th>
+                                <th>Mounted on</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Disks will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Ports Tab -->
+            <div id="tab-ports" class="tab-content hidden">
+                <header>
+                    <h2>Port Monitor</h2>
+                    <button id="refresh-ports" class="btn btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/></svg>
+                        Refresh
+                    </button>
+                </header>
+                
+                <div class="card mb-4">
+                    <h3>Common Ports Status</h3>
+                    <div id="common-ports-list" class="ports-badges">
+                        <!-- Badges populated here -->
+                    </div>
+                </div>
+
+                <div class="card table-container">
+                    <div class="table-header">
+                        <h3>Listening Ports</h3>
+                        <input type="text" id="port-search" placeholder="Search ports, processes..." class="search-input">
+                    </div>
+                    <table id="ports-table">
+                        <thead>
+                            <tr>
+                                <th>Protocol</th>
+                                <th>Local Address</th>
+                                <th class="sortable" data-sort="port">Port</th>
+                                <th>Process</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Ports populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Services Tab -->
+            <div id="tab-services" class="tab-content hidden">
+                <header>
+                    <h2>Service Control</h2>
+                    <button id="refresh-services" class="btn btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/></svg>
+                        Refresh
+                    </button>
+                </header>
+                <div class="card table-container">
+                    <table id="services-table">
+                        <thead>
+                            <tr>
+                                <th>Service Name</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Services populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div id="tab-logs" class="tab-content hidden">
+                <header>
+                    <h2>Service Logs</h2>
+                    <div class="log-controls">
+                        <select id="log-service-select" class="select-input">
+                            <option value="">Select a service...</option>
+                            <!-- Options populated here -->
+                        </select>
+                        <button id="refresh-logs" class="btn btn-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/></svg>
+                        </button>
+                        <label class="toggle">
+                            <input type="checkbox" id="log-tail-toggle">
+                            <span class="slider"></span>
+                            <span class="toggle-label">Tail</span>
+                        </label>
+                    </div>
+                </header>
+                <div class="card log-container">
+                    <pre id="log-viewer">Select a service to view its recent logs.</pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

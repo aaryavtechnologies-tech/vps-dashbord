@@ -1,0 +1,7 @@
+{
+  "allowedServices": [
+    "nginx",
+    "vps-dashboard",
+    "ssh"
+  ]
+}

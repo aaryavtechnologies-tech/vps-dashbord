@@ -1,0 +1,27 @@
+[Unit]
+Description=VPS Dashboard Node.js Application
+After=network.target
+
+[Service]
+# User and Group to run the application as
+User=vpsadmin
+Group=vpsadmin
+
+# Environment variables
+Environment=NODE_ENV=production
+# Update this path to the directory where server.js is located
+WorkingDirectory=/opt/vps-dashboard
+# The command to start the application
+ExecStart=/usr/bin/node server.js
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Security and Logging
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=vps-dashboard
+
+[Install]
+WantedBy=multi-user.target
